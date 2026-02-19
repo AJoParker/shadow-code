@@ -12,14 +12,17 @@ All types of contributions are encouraged and valued. See the [Table of Contents
 
 ## Table of Contents
 
-- [Code of Conduct](#code-of-conduct)
-- [I Have a Question](#i-have-a-question)
+- [Contributing to Shadow Code](#contributing-to-shadow-code)
+  - [Table of Contents](#table-of-contents)
+  - [Code of Conduct](#code-of-conduct)
+  - [I Have A Question](#i-have-a-question)
   - [I Want To Contribute](#i-want-to-contribute)
-  - [Reporting Bugs](#reporting-bugs)
-  - [Suggesting Enhancements](#suggesting-enhancements)
-  - [Your First Code Contribution](#your-first-code-contribution)
-  - [Improving The Documentation](#improving-the-documentation)
-- [Adding Language Support](#adding-language-support)
+    - [Reporting Bugs](#reporting-bugs)
+      - [Before Submitting a Bug Report](#before-submitting-a-bug-report)
+      - [How Do I Submit a Good Bug Report?](#how-do-i-submit-a-good-bug-report)
+    - [Suggesting Enhancements](#suggesting-enhancements)
+      - [How Do I Submit a Good Enhancement Suggestion?](#how-do-i-submit-a-good-enhancement-suggestion)
+  - [Adding Language Support](#adding-language-support)
 
 ## Code of Conduct
 
@@ -106,6 +109,7 @@ If your contribution involves adding support for a programming language, please 
 - Language support is added via their respective handlers, which all extend the `ILanguageHandler` interface.
 - Each language also requires its own system and user prompt in the form of Markdown files.
 - For a good example of what a complete language implementation looks like, check out the prompts in `assets/prompts/dart` and `dart_handler.ts` inside `src/services/dart_handler.ts`.
+- For Go support specifically, mirror the Go prompts in `assets/prompts/go` and follow `src/services/go_handler.ts` for dependency detection and `go.mod` integration.
 
 The `ILanguageHandler` interface implements 2 key functionalities:
 
@@ -127,6 +131,7 @@ Once your handler has been written, you can go ahead and add it to the `getLangu
 export function getLanguageHandler(langExtName: string): ILanguageHandler {
   switch (langExtName) {
     case "dart": return new DartHandler();
+    case "go": return new GoHandler();
     case "js": case "jsx": return new JavaScriptHandler();
     case "ts": case "tsx": return new TypeScriptHandler();
     default: return new DefaultHandler();
